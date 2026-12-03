@@ -1,5 +1,9 @@
 # Token Radar — make.fun bounty `token-radar-01`
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/senjaidaman94-netizen/token-radar-makefun/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/senjaidaman94-netizen/token-radar-makefun/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 Build the best token launch radar: read a sealed snapshot of every protocol
 DefiLlama tracks, work out which ones record no token and are not a wrapped,
 staked or bridged product of one that already trades, rank them by what their
@@ -62,3 +66,7 @@ Then open `out/dashboard/index.html` in a browser. The page reads
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards
