@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <p class="eyebrow">TOKEN RADAR &middot; DEFI SNAPSHOT <span id="asof">&mdash;</span></p>
+    <h1>Which protocol launches next — and what would it be worth?</h1>
+    <p class="lede">Every protocol in the snapshot that records no token, and is not a wrapped,
+    staked or bridged product of one that already trades, ranked by the implied value of its
+    launch. The value is this radar&rsquo;s own claim, computed from the snapshot&rsquo;s figures
+    alone: TVL, seven-day growth, age, chains and the market&rsquo;s own price per dollar of TVL
+    for live tokens in the same category.</p>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Filter the board">
+    <div class="ctl">
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off">
+    </div>
+    <div class="ctl">
+      <label for="category">Category</label>
+      <select id="category"></select>
+    </div>
+    <div class="ctl">
+      <label for="chain">Chain</label>
+      <select id="chain"></select>
+    </div>
+    <div class="ctl">
+      <label for="mintvl">Min TVL</label>
+      <select id="mintvl">
+        <option value="0">Any TVL</option>
+        <option value="50000000">$50M and up</option>
+        <option value="100000000">$100M and up</option>
+        <option value="500000000">$500M and up</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="implied">Implied value (rank)</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age</option>
+        <option value="name">Name A&ndash;Z</option>
+      </select>
+    </div>
+    <label class="check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+    <button id="reset" type="button">Reset</button>
+  </section>
+
+  <p class="count" id="count" role="status"></p>
+
+  <section class="panel">
+    <table id="board">
+      <caption>Pre-token protocols, strongest implied value first. Select a row for its value breakdown and farm plan.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Protocol</th>
+          <th scope="col">Category</th>
+          <th scope="col">Chains</th>
+          <th scope="col" class="num">TVL</th>
+          <th scope="col" class="num">7d</th>
+          <th scope="col" class="num">Age</th>
+          <th scope="col" class="num">Peer &times;</th>
+          <th scope="col" class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches that filter. Loosen the search or press Reset.</p>
+  </section>
+
+  <section class="panel method" aria-label="How the value is computed">
+    <h2>How the value is computed</h2>
+    <p><code>implied = TVL &times; peer &times; growth &times; maturity &times; chains</code></p>
+    <ul>
+      <li><strong>Peer &times;</strong> — the median market-cap / TVL of live-token protocols in the same category, shrunk toward the global median when the category has few live peers, clamped to 0.05&ndash;1.20. It is what the market already pays per dollar of TVL for that line of business.</li>
+      <li><strong>Growth</strong> — 1 + clamped seven-day TVL change (&minus;60% to +120%) &times; 0.5.</li>
+      <li><strong>Maturity</strong> — 0.70 + up to 0.50 for up to four years tracked with no token; a protocol that ran a long time at scale without a token carries more pent-up launch value.</li>
+      <li><strong>Chains</strong> — 1 + 0.04 per extra chain, up to five extra chains.</li>
+    </ul>
+    <p class="note">This radar does not predict whether or when a token is issued. It says what a launch
+    would be worth if the protocol&rsquo;s record stayed as it is, and what a reader should do to
+    farm it. A protocol on this board &ldquo;records no token&rdquo; in the snapshot; that is not
+    proof it has none.</p>
+    <details id="peers">
+      <summary>Peer multiples by category</summary>
+      <table id="peertable">
+        <thead><tr><th scope="col">Category</th><th scope="col" class="num">Live peers</th><th scope="col" class="num">Category median</th><th scope="col" class="num">Multiple used</th></tr></thead>
+        <tbody id="peerrows"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="panel" aria-label="Live tokens for comparison">
+    <h2>Live tokens, for comparison</h2>
+    <p class="sub">These protocols already trade, so the board shows the market&rsquo;s own value for them,
+    never a model&rsquo;s. Their market-cap / TVL ratios are the peer multiples above.</p>
+    <table id="livetable">
+      <thead><tr><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col" class="num">TVL</th><th scope="col" class="num">Market cap</th><th scope="col" class="num">Mcap / TVL</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden>
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="Close detail">&times;</button>
+  <div id="detail"></div>
+</aside>
+
+<footer>
+  <p>Token Radar &middot; model radar-2-comps &middot; data: one frozen DefiLlama protocols snapshot &middot;
+  rendered with no network: every byte on this page comes from the data file beside it.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
